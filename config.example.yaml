@@ -1,0 +1,44 @@
+general:
+  timezone: Europe/Berlin
+  default_search_days: 90
+  default_competition_type: Paar
+
+queries:
+  - id: standard
+    name: Doppelstart Standard
+    operator: AND
+    competitions:
+      - {group: Hauptgruppe, class: C, discipline: Standard}
+      - {group: Hauptgruppe II, class: C, discipline: Standard}
+  - id: latein
+    name: Lateinturniere
+    search_days: 180
+    operator: OR
+    competitions:
+      - {group: Hauptgruppe, class: C, discipline: Latein}
+      - {group: Hauptgruppe II, class: C, discipline: Latein}
+
+reports:
+  - id: complete
+    name: Gesamte Turnierübersicht
+    queries: [standard, latein]
+    recipients: [person1@example.com, person2@example.com]
+    attachments: {pdf: true, json: true}
+    send_if_empty: true
+    send_only_on_changes: false
+  - id: standard_only
+    name: Turnierübersicht Standard
+    queries: [standard]
+    recipients: [person3@example.com]
+    attachments: {pdf: true, json: false}
+    send_if_empty: false
+
+smtp:
+  host: smtp.example.com
+  port: 587
+  starttls: true
+  sender: monitor@example.com
+
+storage:
+  directory: ./data
+  retention_days: 90

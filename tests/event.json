@@ -1,0 +1,4 @@
+{"id":10,"title":"Testverein & Gäste","dateFrom":"2027-01-09","dateTo":"2027-01-10","city":"Köln",
+ "items":[{"id":1,"title":"Hgr C Std","start":"2027-01-09T10:00:00","matches":true,"canceled":false},
+          {"id":2,"title":"Hgr C Std","start":"2027-01-10T10:00:00","matches":true,"canceled":false},
+          {"id":3,"title":"Fremdklasse","matches":false,"canceled":false}]}

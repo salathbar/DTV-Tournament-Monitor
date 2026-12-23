@@ -1,0 +1,11 @@
+.env*
+!.env.example
+config*.yaml
+!config.example.yaml
+.venv*/
+__pycache__/
+.pytest_cache/
+data/
+reports/
+logs/
+*.log
